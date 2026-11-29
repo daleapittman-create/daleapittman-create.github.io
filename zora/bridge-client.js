@@ -25,6 +25,7 @@
     proposal.replaceChildren();$('answer').textContent=data.reply||data.error?.message||'No completed response yet.';
     if(data.status==='failed'){status.textContent='Request stopped. Saved task data was retained.';return;}
     if(data.reply)say(data.reply);
+    status.textContent=data.status==='answered'?'Response received from your Mac.':data.status==='awaiting_approval'?'Review the proposed action.':data.status==='applied'?'Saved in BRIDGE.':status.textContent;
     if(data.proposal&&data.status==='awaiting_approval'){
       const p=data.proposal,title=document.createElement('h3'),details=document.createElement('p'),approve=document.createElement('button'),dismiss=document.createElement('button');
       title.textContent=p.title;details.textContent=p.next+'\nOwner: '+p.owner+' · Status: '+p.status+'\n'+p.reason;
