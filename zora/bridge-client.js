@@ -30,7 +30,7 @@
       const p=data.proposal,title=document.createElement('h3'),details=document.createElement('p'),approve=document.createElement('button'),dismiss=document.createElement('button');
       title.textContent=p.title;details.textContent=p.next+'\nOwner: '+p.owner+' · Status: '+p.status+'\n'+p.reason;
       details.style.whiteSpace='pre-wrap';approve.textContent='Approve this task change';dismiss.textContent='Leave unchanged';
-      approve.onclick=async()=>{approve.disabled=true;try{const saved=await api('approve',{operation_id:data.operation_id,approve:true});status.textContent='Saved in BRIDGE · receipt '+saved.receipt.revision+'. '+(saved.notion.status==='pending_connection'?'Daily Notion is not synced yet.':'');proposal.replaceChildren();}catch(e){status.textContent=e.message;approve.disabled=false;}};
+      approve.onclick=async()=>{approve.disabled=true;try{const saved=await api('approve',{operation_id:data.operation_id,approve:true});$('answer').textContent='Approved: '+data.proposal.title+' — '+data.proposal.next;status.textContent='Saved in BRIDGE · receipt '+saved.receipt.revision+'. '+(saved.notion.status==='pending_connection'?'Daily Notion is not synced yet.':'');proposal.replaceChildren();}catch(e){status.textContent=e.message;approve.disabled=false;}};
       dismiss.onclick=()=>{proposal.replaceChildren();status.textContent='Task left unchanged.';};proposal.append(title,details,approve,dismiss);
     }
   }
