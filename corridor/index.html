@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080a0c">
+<meta name="description" content="An experimental spatial portfolio index for Dale Pittman — motion design, visual systems and creative technology.">
+<title>Dale Pittman — Corridor</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://dalepittman.com/corridor/">
+<link rel="icon" href="/portfolio/assets/favicon.svg">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--ink:#080a0c;--fog:#f0ede5;--orange:#ff6d38;--mute:#b4b8b6;--line:rgba(239,238,232,.2);font-family:'Space Grotesk',Arial,sans-serif;font-synthesis:none;color:var(--fog);background:var(--ink)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;overflow:hidden}button,a,input{font:inherit}button{color:inherit;cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--orange);outline-offset:5px}button:disabled{opacity:.35;cursor:not-allowed}
+#space{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}#space:active{cursor:grabbing}
+.scrim{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,6,7,.95) 0%,rgba(5,6,7,.72) 18%,rgba(5,6,7,.31) 40%,transparent 68%),linear-gradient(0deg,rgba(5,6,7,.92),transparent 24%,transparent 72%,rgba(5,6,7,.50)),radial-gradient(ellipse at 57% 52%,transparent 16%,rgba(2,3,4,.48) 100%)}
+.scrim:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.014) 0 1px,transparent 1px 4px);mix-blend-mode:screen;opacity:.18}
+.frame{position:fixed;inset:0;pointer-events:none;border:15px solid rgba(6,7,8,.28)}
+.frame:before,.frame:after{content:'';position:absolute;top:34px;bottom:44px;width:1px;background:linear-gradient(180deg,transparent,rgba(245,244,238,.24),transparent)}.frame:before{left:27px}.frame:after{right:27px}
+.mono,.eyebrow,.meta,.topnav,.controls,.rail,.bottomline,.tiny,.project-details{font-family:'DM Mono','Courier New',monospace}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:29px clamp(26px,4vw,72px);gap:18px}
+.brand{display:flex;align-items:center;gap:13px;font-size:13px;letter-spacing:.15em;font-weight:700;line-height:1.1}.brandmark{width:30px;height:30px;display:grid;place-items:center;background:var(--orange);color:#17110c;font-size:16px;font-weight:700;transform:rotate(-7deg)}.brand small{font-family:'DM Mono',monospace;display:block;font-weight:400;font-size:9px;color:var(--mute);letter-spacing:.14em;margin-top:5px}
+.topnav{display:flex;align-items:center;gap:30px;font-size:10px;text-transform:uppercase;letter-spacing:.1em}.topnav a{padding-block:8px;border-bottom:1px solid transparent}.topnav a:hover{border-color:var(--orange);color:var(--orange)}.topnav .sun{width:5px;height:5px;border-radius:50%;background:var(--orange);box-shadow:0 0 16px var(--orange)}
+.hero{position:fixed;pointer-events:none;z-index:5;left:clamp(26px,5.1vw,100px);top:23%;max-width:min(650px,64vw)}.eyebrow{display:flex;gap:13px;align-items:center;color:var(--orange);font-size:10px;letter-spacing:.19em;text-transform:uppercase;margin-bottom:22px}.eyebrow:before{content:'';width:25px;height:1px;background:var(--orange)}
+h1{margin:0;font-size:clamp(69px,8.7vw,160px);font-weight:700;line-height:.84;letter-spacing:-.105em;text-transform:uppercase}h1 .line2{display:block;font-weight:500;font-style:italic;letter-spacing:-.10em;text-transform:none;color:transparent;-webkit-text-stroke:1px rgba(244,239,226,.92)}h1 .period{color:var(--orange);-webkit-text-stroke:0}
+.hero p{font-size:clamp(13px,1.1vw,17px);line-height:1.6;color:#c0c3be;max-width:390px;margin:31px 0 0;font-weight:400}.hero p strong{color:#f5f1e7;font-weight:600}
+.sideIndex{position:fixed;right:clamp(30px,4.4vw,84px);top:26%;z-index:9;width:clamp(225px,22vw,300px);max-height:53vh;display:flex;flex-direction:column;gap:2px}.sideIndex .sectionLabel{font-size:10px;letter-spacing:.13em;color:#d9d8d3;text-transform:uppercase;padding:0 0 13px;border-bottom:1px solid var(--line);margin-bottom:5px;display:flex;align-items:center;justify-content:space-between}.sideIndex .sectionLabel span{color:var(--orange)}
+.rail-item{width:100%;padding:11px 4px;display:flex;align-items:flex-start;gap:12px;border:0;border-bottom:1px solid rgba(240,240,235,.11);text-align:left;background:transparent;transition:transform .25s ease,color .2s;opacity:.77}.rail-item:hover,.rail-item.active{opacity:1;color:var(--orange);transform:translateX(-5px)}.rail-num{font-size:9px;color:var(--orange);padding-top:4px;min-width:27px}.rail-copy{display:flex;flex-direction:column;gap:5px}.rail-title{text-transform:uppercase;font-size:12px;font-weight:500;letter-spacing:.025em}.rail-sub{font-size:9px;color:rgba(237,237,230,.53)}.rail-arrow{margin-left:auto;font-size:13px;align-self:center}
+.bottomline{position:fixed;bottom:27px;left:clamp(26px,5.1vw,100px);right:clamp(26px,4.4vw,84px);z-index:10;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;font-size:10px;letter-spacing:.06em;color:#bfc2be}.depth{display:flex;gap:20px;align-items:flex-end}.depth strong{color:var(--fog);font-size:20px;font-family:'Space Grotesk',sans-serif;letter-spacing:-.05em}.depth small{display:block;font-size:9px;color:#959993;margin-bottom:4px}.progress{width:min(280px,25vw);height:1px;background:rgba(240,240,235,.23);position:relative;margin-bottom:11px}.progress i{display:block;width:0;height:2px;background:var(--orange);box-shadow:0 0 16px var(--orange)}
+.controls{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);z-index:11;display:flex;align-items:center;gap:6px;padding:8px;background:rgba(12,15,16,.80);border:1px solid rgba(233,235,226,.18);backdrop-filter:blur(18px);border-radius:50px;box-shadow:0 12px 30px rgba(0,0,0,.24)}.controls button{white-space:nowrap;border:0;background:transparent;padding:11px 13px;border-radius:50px;font-size:10px;letter-spacing:.045em}.controls button:hover{background:rgba(244,240,226,.13)}.controls .forward{background:var(--orange);color:#14100d;font-weight:700}.controls .forward:hover{background:#ff945f}.controls .auto.on{color:var(--orange)}
+.micro{position:fixed;z-index:6;left:clamp(26px,5.1vw,100px);bottom:125px;font-size:9px;letter-spacing:.13em;color:#b5bcb7;line-height:2}.micro em{font-style:normal;color:var(--orange)}
+.concept{position:fixed;right:clamp(30px,4.4vw,84px);bottom:120px;z-index:6;font-size:9px;letter-spacing:.12em;color:#c3c5be;text-align:right;line-height:2}.concept b{color:var(--orange);font-weight:400}
+.details{position:fixed;right:clamp(26px,4.4vw,84px);top:22%;z-index:15;width:min(400px,38vw);min-height:310px;background:rgba(11,14,16,.96);border:1px solid rgba(255,110,55,.48);box-shadow:0 30px 100px rgba(0,0,0,.66);backdrop-filter:blur(24px);padding:27px 31px 30px;transform:translateX(calc(100% + 100px));opacity:0;pointer-events:none;transition:transform .46s cubic-bezier(.2,.8,.2,1),opacity .4s}.details.open{transform:translateX(0);opacity:1;pointer-events:auto}.details .close{position:absolute;top:16px;right:19px;border:0;background:none;color:var(--fog);font-size:21px}.details .tag{font-family:'DM Mono',monospace;font-size:10px;color:var(--orange);letter-spacing:.16em}.details h2{font-size:clamp(36px,3vw,58px);line-height:1;letter-spacing:-.07em;text-transform:uppercase;margin:31px 0 13px}.details p{font-size:14px;line-height:1.6;color:#b5b8b3;max-width:300px}.details .openlink{display:inline-flex;align-items:center;gap:15px;margin-top:26px;background:var(--orange);color:#111;padding:15px 18px;font:700 11px 'DM Mono',monospace;letter-spacing:.02em}.details .openlink:hover{background:#ff9865}.details .sublabel{font:9px 'DM Mono',monospace;color:#939b95;letter-spacing:.1em;margin-top:24px}
+.hint{position:fixed;left:50%;top:15%;transform:translateX(-50%);font:10px 'DM Mono',monospace;letter-spacing:.18em;z-index:6;color:rgba(242,242,235,.65);text-align:center;text-transform:uppercase;pointer-events:none;animation:fadeIn 2s ease 1 both}@keyframes fadeIn{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
+.skip{position:absolute;top:-100px;left:30px;z-index:50;background:var(--orange);color:#111;padding:13px}.skip:focus{top:20px}
+@media(min-width:1550px){.hero{top:24%}.sideIndex{top:29%}}
+@media(max-width:1050px){.scrim{background:linear-gradient(90deg,rgba(5,6,7,.91),rgba(5,6,7,.35) 55%,transparent),linear-gradient(0deg,rgba(5,6,7,.90),transparent 23%,transparent 75%,rgba(5,6,7,.6))}.hero{top:26%}.sideIndex{top:30%;width:230px}.hero p{max-width:310px}.rail-sub{display:none}}
+@media(max-width:730px){.topbar{padding:20px 23px}.topnav{gap:13px}.topnav .case{display:none}.topnav a{font-size:9px}.brand{font-size:10px}.brandmark{width:26px;height:26px}.frame{border-width:7px}.frame:before,.frame:after{display:none}.hero{top:17%;left:24px;max-width:85vw}.hero h1{font-size:clamp(58px,14vw,94px);line-height:.89}.eyebrow{font-size:9px;margin-bottom:15px}.hero p{margin-top:19px;font-size:12px;line-height:1.45;max-width:320px}.sideIndex{top:auto;bottom:146px;right:20px;left:20px;width:auto;max-height:32vh;padding:10px 8px 0;display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:9px;border-top:1px solid rgba(240,239,230,.2);background:linear-gradient(0deg,rgba(4,6,7,.86),rgba(4,6,7,.48));scrollbar-width:none}.sideIndex::-webkit-scrollbar{display:none}.sideIndex .sectionLabel{display:none}.rail-item{min-width:128px;max-width:128px;padding:7px 4px 11px;border:0;min-height:50px}.rail-num{min-width:17px}.rail-title{font-size:11px}.rail-arrow{display:none}.bottomline{bottom:15px;left:24px;right:20px}.bottomline .progress{width:110px}.bottomline .rightfoot{display:none}.controls{bottom:60px;white-space:nowrap}.controls button{padding:10px 11px;font-size:9px}.micro{display:none}.concept{display:none}.details{top:auto;bottom:188px;left:18px;right:18px;width:auto;min-height:0;padding:22px;max-height:51vh;overflow:auto}.details h2{margin:17px 0 10px;font-size:38px}.details p{font-size:12px}.details .openlink{padding:11px 13px;margin-top:13px}.details .sublabel{margin-top:14px}.hint{top:12%;font-size:8px;max-width:90vw}}
+@media(max-height:610px) and (min-width:731px){.hero{top:22%}.hero h1{font-size:min(9vw,110px)}.hero p{margin-top:12px}.sideIndex{top:20%;max-height:63vh}.rail-item{padding:7px 4px}.controls{bottom:47px}.micro,.concept{display:none}.bottomline{bottom:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#projectIndex">Skip visual corridor to project index</a>
+<canvas id="space" role="img" aria-label="An interactive architectural corridor extending more than eighty feet, with six branching project hallways. Use navigation buttons to select a project."></canvas>
+<div class="scrim" aria-hidden="true"></div><div class="frame" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="https://dalepittman.com/" aria-label="Dale Pittman home"><span class="brandmark">d.</span><span>DALE PITTMAN<small>MOTION · DESIGN · CREATIVE TECH</small></span></a>
+  <nav class="topnav" aria-label="Site links"><span class="sun" aria-hidden="true"></span><a class="case" href="https://dalepittman.com/portfolio/projects/skyquest.html" target="_blank" rel="noopener">SELECTED WORK ↗</a><a href="https://dalepittman.com/" target="_blank" rel="noopener">CURRENT SITE ↗</a><a href="mailto:daleapittman@gmail.com">CONTACT ↗</a></nav>
+</header>
+<div class="hint" id="hint">60+ feet of perspective / move to explore</div>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="eyebrow">Experimental spatial index · 01 / 06</div>
+    <h1 id="hero-title">MAKE<br><span class="line2">SPACE<span class="period">.</span></span></h1>
+    <p>Stories that move. Systems that work. <strong>Creative technology with a human pulse.</strong> Walk the work, turn toward a hallway, see what happens.</p>
+  </section>
+  <nav id="projectIndex" class="sideIndex rail" aria-label="Explore projects">
+    <div class="sectionLabel">THE HALLWAYS <span>↘ 84 FT</span></div>
+    <button class="rail-item" type="button" data-stop="0"><span class="rail-num">01 /</span><span class="rail-copy"><span class="rail-title">SKYQUEST × GALILEO</span><span class="rail-sub">CINEMATIC PRODUCT STORY</span></span><span class="rail-arrow">↗</span></button>
+    <button class="rail-item" type="button" data-stop="1"><span class="rail-num">02 /</span><span class="rail-copy"><span class="rail-title">MOTION OS</span><span class="rail-sub">DESIGN SYSTEMS IN MOTION</span></span><span class="rail-arrow">↗</span></button>
+    <button class="rail-item" type="button" data-stop="2"><span class="rail-num">03 /</span><span class="rail-copy"><span class="rail-title">SOCIAL STUDIO</span><span class="rail-sub">CREATIVE AUTOMATION</span></span><span class="rail-arrow">↗</span></button>
+    <button class="rail-item" type="button" data-stop="3"><span class="rail-num">04 /</span><span class="rail-copy"><span class="rail-title">SOUS</span><span class="rail-sub">KITCHEN OPERATIONS EXPERIMENT</span></span><span class="rail-arrow">↗</span></button>
+    <button class="rail-item" type="button" data-stop="4"><span class="rail-num">05 /</span><span class="rail-copy"><span class="rail-title">THE PRACTICE</span><span class="rail-sub">AEROSPACE · HOSPITALITY · ART</span></span><span class="rail-arrow">↗</span></button>
+    <button class="rail-item" type="button" data-stop="5"><span class="rail-num">06 /</span><span class="rail-copy"><span class="rail-title">GET IN TOUCH</span><span class="rail-sub">AN INVITATION TO COLLABORATE</span></span><span class="rail-arrow">↗</span></button>
+  </nav>
+</main>
+<div class="micro">SCROLL TO TRAVEL <em>↓</em><br>MOVE CURSOR / DRAG TO SHIFT PERSPECTIVE</div>
+<div class="concept">A CORRIDOR OF IDEAS <b>●</b><br>ALT HOME / INTERACTIVE STUDY</div>
+<div class="controls" role="group" aria-label="Move through corridor">
+  <button type="button" id="back" aria-label="Move back eight feet">← BACK</button>
+  <button type="button" id="next" class="forward" aria-label="Move forward eight feet">FORWARD ↗</button>
+  <button type="button" id="auto" class="auto" aria-pressed="false">AUTO ◌</button>
+  <button type="button" id="center" aria-label="Reset view">RESET ↺</button>
+</div>
+<div class="bottomline"><div class="depth"><div><small>CAMERA / DEPTH</small><strong id="feet">004.0 FT</strong></div><div class="progress" aria-hidden="true"><i id="bar"></i></div></div><span class="rightfoot">FIELD NOTE 001 &nbsp; / &nbsp; INTERACTIVE STUDY &nbsp; / &nbsp; DENVER, CO</span></div>
+<article id="details" class="details" aria-live="polite" aria-hidden="true" inert>
+  <button class="close" type="button" id="close" aria-label="Close project details">×</button>
+  <div class="tag" id="detailtag">01 / PORTAL</div>
+  <h2 id="detailname">SKYQUEST</h2>
+  <p id="detaildesc"></p>
+  <a id="detaillink" class="openlink" href="https://dalepittman.com" target="_blank" rel="noopener">OPEN CASE STUDY <span>↗</span></a>
+  <div class="sublabel">PRESS ESC TO RETURN TO THE HALL</div>
+</article>
+<script>
+(()=>{'use strict';
+const C=document.getElementById('space'),cx=C.getContext('2d',{alpha:false});
+const W=7.8,H=7.15,LOW=-6.45,END=90,MAX_TRAVEL=72;
+const orange='#ff7339', cream='#ece9de';
+const works=[
+ {id:'01',name:'SKYQUEST × GALILEO',short:'SKYQUEST',type:'CINEMATIC / PRODUCT STORY',side:-1,z:16,desc:'A complex aviation-connectivity story made understandable through editing, designed typography and cinematic motion. Featured Gogo Business Aviation project.',url:'https://dalepittman.com/portfolio/projects/skyquest.html',cta:'OPEN SKYQUEST STUDY'},
+ {id:'02',name:'MOTION OS',short:'MOTION OS',type:'SYSTEMS / PRODUCTION',side:1,z:28,desc:'A modular design and motion-production language: repeatable formats, cohesive visual rules and efficient adaptation across outputs.',url:'https://dalepittman.com/portfolio/projects/motion-os.html',cta:'OPEN MOTION OS'},
+ {id:'03',name:'SOCIAL STUDIO',short:'SOCIAL STUDIO',type:'TOOL / CREATIVE TECH',side:-1,z:40,desc:'An experimental browser-based system for adapting branded creative into repeatable social formats. A design-and-product prototype, not a claim of full SaaS deployment.',url:'https://dalepittman.com/portfolio/projects/social-studio.html',cta:'OPEN SOCIAL STUDIO'},
+ {id:'04',name:'SOUS',short:'SOUS',type:'PRODUCT / HOSPITALITY',side:1,z:52,desc:'A chef-led operational concept translating menus, staffing decisions, reviews and handoffs into a clear interface. Active prototype with defined limitations.',url:'mailto:daleapittman@gmail.com?subject=SOUS%20project%20walkthrough',cta:'REQUEST A WALKTHROUGH'},
+ {id:'05',name:'THE PRACTICE',short:'THE PRACTICE',type:'DESIGN / ART / HUMAN EXPERIENCE',side:-1,z:64,desc:'Years of hospitality experience, analog drawing, and technical brand storytelling brought together in a multidisciplinary creative practice.',url:'https://dalepittman.com/',cta:'VISIT CURRENT PORTFOLIO'},
+ {id:'06',name:'START SOMETHING',short:'CONTACT',type:'CONTACT / COLLABORATION',side:1,z:76,desc:'Have an interesting problem? Motion, brand, experience or creative technology — the best work starts with a conversation.',url:'mailto:daleapittman@gmail.com?subject=Creative%20project%20inquiry',cta:'SEND AN EMAIL'}
+];
+let vw=0,vh=0,dpr=1,scale=800;
+const state={px:0,py:0,tx:0,ty:0,z:4,targetZ:4,yaw:0,pitch:0,targetYaw:0,targetPitch:0,branch:-1,auto:false,hover:-1,down:false,startY:0,startZ:0,lastX:0,lastY:0,keyboard:0};
+const hits=[];
+const els={feet:document.getElementById('feet'),bar:document.getElementById('bar'),details:document.getElementById('details'),detailtag:document.getElementById('detailtag'),detailname:document.getElementById('detailname'),detaildesc:document.getElementById('detaildesc'),detaillink:document.getElementById('detaillink'),auto:document.getElementById('auto')};
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));const lerp=(a,b,t)=>a+(b-a)*t;
+function resize(){const rect=C.getBoundingClientRect();vw=rect.width;vh=rect.height;dpr=Math.min(2,window.devicePixelRatio||1);C.width=Math.round(vw*dpr);C.height=Math.round(vh*dpr);cx.setTransform(dpr,0,0,dpr,0,0);scale=Math.min(vw*.98,vh*1.46);}
+window.addEventListener('resize',resize,{passive:true});resize();
+function cameraPoint(p){let x=p[0]-state.px,y=p[1],z=p[2]-state.z;const c=Math.cos(state.yaw),s=Math.sin(state.yaw);const xx=x*c-z*s,zz=x*s+z*c;const cp=Math.cos(state.pitch),sp=Math.sin(state.pitch);return [xx, y*cp-zz*sp, y*sp+zz*cp];}
+function proj(c){if(c[2]<=.15)return null;return [vw*.5+scale*c[0]/c[2],vh*.505-scale*c[1]/c[2],c[2]];}
+function clipPoly(pts){let inp=pts.map(cameraPoint),out=[];for(let i=0;i<inp.length;i++){const a=inp[i],b=inp[(i+1)%inp.length],ia=a[2]>.19,ib=b[2]>.19;if(ia)out.push(a);if(ia!==ib){const t=(.2-a[2])/(b[2]-a[2]);out.push([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]),.2]);}}return out;}
+function polygon(pts,fill,stroke,sw=1,alpha=1){const clipped=clipPoly(pts);if(clipped.length<3)return;cx.globalAlpha=alpha;cx.beginPath();clipped.forEach((v,i)=>{const p=proj(v);if(i===0)cx.moveTo(p[0],p[1]);else cx.lineTo(p[0],p[1]);});cx.closePath();if(fill){cx.fillStyle=fill;cx.fill();}if(stroke){cx.strokeStyle=stroke;cx.lineWidth=sw;cx.stroke();}cx.globalAlpha=1;}
+function line(a,b,color=cream,width=1,alpha=1){let aa=cameraPoint(a),bb=cameraPoint(b);if(aa[2]<=.2&&bb[2]<=.2)return;if(aa[2]<=.2||bb[2]<=.2){let t=(.2-aa[2])/(bb[2]-aa[2]);if(aa[2]<=.2)aa=[lerp(aa[0],bb[0],t),lerp(aa[1],bb[1],t),.2];else bb=[lerp(aa[0],bb[0],t),lerp(aa[1],bb[1],t),.2];}const p=proj(aa),q=proj(bb);if(!p||!q)return;cx.globalAlpha=alpha;cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(q[0],q[1]);cx.lineWidth=width;cx.strokeStyle=color;cx.stroke();cx.globalAlpha=1;}
+function dot3(p,r,color,alpha=1){const cc=cameraPoint(p),pr=proj(cc);if(!pr||pr[2]>110)return;cx.globalAlpha=alpha;cx.beginPath();cx.arc(pr[0],pr[1],clamp(scale*r/pr[2],.4,15),0,Math.PI*2);cx.fillStyle=color;cx.fill();cx.globalAlpha=1;}
+function arch(z,bright=false){const tint=bright?'rgba(255,121,60,.77)':'rgba(164,169,161,.26)';line([-W,LOW,z],[-W,H,z],tint,bright?2.5:1.0);line([W,LOW,z],[W,H,z],tint,bright?2.5:1.0);line([-W,H,z],[W,H,z],tint,bright?1.7:1);line([-W,LOW,z],[W,LOW,z],'rgba(243,236,224,.18)',1);for(const sign of [-1,1]){line([sign*(W-.28),LOW,z],[sign*(W-.28),H,z],orange,bright?1.2:.6,bright?.7:.2);}}
+function corridorWing(work,z0,z1){let s=work.side,x=s*W,depth=18;
+  // The interior extends off-axis: several receding rooms create real parallax as the camera turns.
+  polygon([[x,LOW,z0],[x+s*depth,LOW,z0],[x+s*depth,LOW,z1],[x,LOW,z1]],'#10181a');
+  polygon([[x,H,z0],[x+s*depth,H,z0],[x+s*depth,H,z1],[x,H,z1]],'#121718');
+  polygon([[x+s*depth,LOW,z0],[x+s*depth,H,z0],[x+s*depth,H,z1],[x+s*depth,LOW,z1]],'#111519');
+  for(let d=3;d<=depth;d+=3){line([x+s*d,LOW+.05,z0],[x+s*d,H,z0],orange,1.0,(1-d/depth)*.48+.12);line([x+s*d,H,z0],[x+s*d,H,z1],'#9c9787',.7,.15);line([x+s*d,LOW,z0],[x+s*d,LOW,z1],'#b9b3a1',.6,.14);}
+  for(let t=0;t<=4;t++){let zz=lerp(z0,z1,t/4);line([x,LOW,zz],[x+s*depth,LOW,zz],orange,.75,.18);} 
+  polygon([[x,LOW+.08,z0],[x,H-.05,z0],[x,H-.05,z1],[x,LOW+.08,z1]],'rgba(8,11,12,.73)',null);
+  line([x,LOW,z0],[x,H,z0],orange,2.1,.85);line([x,H,z0],[x,H,z1],orange,1.6,.64);line([x,LOW,z1],[x,H,z1],orange,1.5,.43);
+  line([x,LOW,z0],[x,LOW,z1],orange,1.4,.43);
+}
+function billboard(work,i){const z=work.z,s=work.side,x=s*5.2,y=1.65,w=4.0,h=1.75;
+  const corners=[[x-w/2,y-h/2,z],[x+w/2,y-h/2,z],[x+w/2,y+h/2,z],[x-w/2,y+h/2,z]];
+  const raw=corners.map(p=>proj(cameraPoint(p)));if(raw.some(p=>!p) || z-state.z<10 || state.branch===i)return;
+  const mnx=Math.min(...raw.map(p=>p[0])),mxx=Math.max(...raw.map(p=>p[0])),mny=Math.min(...raw.map(p=>p[1])),mxy=Math.max(...raw.map(p=>p[1]));
+  if(mxx<0||mnx>vw||mxy<0||mny>vh)return;
+  const hovered=state.hover===i||state.branch===i;
+  polygon(corners,hovered?'rgba(255,105,49,.95)':'rgba(13,17,18,.91)',hovered?'#ff976c':'rgba(250,249,243,.57)',hovered?2:1);
+  line([x-w/2+.23,y+h/2-.27,z-.015],[x-w/2+1.1,y+h/2-.27,z-.015],orange,2.2,.95);
+  const mid=proj(cameraPoint([x,y,z]));const ps=scale/z;const font=clamp(ps*.38,7,21);if(font<6)return;
+  cx.save();cx.globalAlpha=clamp(1-(z-state.z-55)/30,0,1);cx.textAlign='center';cx.fillStyle=hovered?'#14110f':'#f4ede3';cx.font=`600 ${font}px 'Space Grotesk',Arial,sans-serif`;
+  cx.fillText(work.short,mid[0],mid[1],Math.max(18,mxx-mnx-10));cx.font=`${clamp(font*.43,7,10)}px 'DM Mono',monospace`;cx.fillStyle=hovered?'#25201c':'#ff935c';cx.fillText(`${work.id}  /  ${work.type.slice(0,23)}`,mid[0],mid[1]+font*.99,Math.max(15,mxx-mnx-8));cx.restore();
+  hits.push({i,minx:mnx,maxx:mxx,miny:mny,maxy:mxy,z});
+}
+const stars=Array.from({length:92},(_,i)=>{let r=(i*167+137)%1009;return [(r/1009-.5)*14,((i*313+37)%661)/661*12-5.5,((i*499+77)%1007)/1007*88+2,(i%3+1)*.016]});
+function scene(){cx.fillStyle='#070a0b';cx.fillRect(0,0,vw,vh);
+  const g=cx.createRadialGradient(vw*.57,vh*.51,vh*.03,vw*.55,vh*.5,vh*.88);g.addColorStop(0,'#263134');g.addColorStop(.3,'#11191c');g.addColorStop(1,'#050607');cx.fillStyle=g;cx.fillRect(0,0,vw,vh);
+  // Atmospheric fog at horizon.
+  polygon([[-W,LOW,END],[W,LOW,END],[W,H,END],[-W,H,END]],'#9e482b','rgba(255,143,67,.47)',2,.68);
+  for(let a=END-6;a>1;a-=6){const b=a+6,t=Math.floor(a/6),door=works.find(v=>Math.abs(v.z-(a+3))<.1);const depthFactor=clamp((a-state.z)/80,0,1);
+    // Modular 6-foot wall panels form an 84-foot corridor.
+    polygon([[-W,LOW,a],[W,LOW,a],[W,LOW,b],[-W,LOW,b]],t%2?'#171e21':'#12191b');
+    polygon([[-W,H,a],[W,H,a],[W,H,b],[-W,H,b]],t%2?'#151b1d':'#111719');
+    for(const s of [-1,1]){
+      const sideDoor=door?.side===s;
+      if(sideDoor){polygon([[s*W,5.0,a],[s*W,H,a],[s*W,H,b],[s*W,5.0,b]],'#293032');polygon([[s*W,LOW,a],[s*W,-5.3,a],[s*W,-5.3,b],[s*W,LOW,b]],'#232b2c');corridorWing(door,a,b);}
+      else{polygon([[s*W,LOW,a],[s*W,H,a],[s*W,H,b],[s*W,LOW,b]],t%2?'#222a2d':'#1d2628');}
+      // Parallel metallic channels emphasize Z depth.
+      line([s*(W-.34),LOW,b],[s*(W-.34),LOW,a],'rgba(248,238,216,.6)',1,clamp(.32-depthFactor*.18,.08,.32));
+      line([s*(W-.35),H,b],[s*(W-.35),H,a],'rgba(248,238,216,.5)',.85,clamp(.35-depthFactor*.20,.1,.35));
+      if(!sideDoor){line([s*W,-3.6,a],[s*W,-3.6,b],'rgba(165,180,181,.4)',.85,.45);line([s*W,3.1,a],[s*W,3.1,b],'rgba(165,180,181,.34)',.7,.38);}
+    }
+    for(let x=-W;x<=W;x+=2.6){line([x,LOW,a],[x,LOW,b],x===0?orange:'#758487',x===0?1.1:.8,x===0?.34:.15);}
+    for(let x of [-5.3,5.3]){line([x,H,a],[x,H,b],orange,1,.21);}
+    // Rib frames and ceiling luminaries.
+    arch(a,t%4===0);
+    polygon([[-1.7,H-.035,a+.55],[1.7,H-.035,a+.55],[1.7,H-.035,a+1.0],[-1.7,H-.035,a+1.0]],t%3===0?'#e0b08a':'#8b9892',null,1,t%3===0?.50:.25);
+    line([-1.7,H-.06,a+.7],[1.7,H-.06,a+.7],orange,t%3===0?2:1,t%3===0?.42:.16);
+    // Tile boundaries across width.
+    line([-W,LOW+.018,a],[W,LOW+.018,a],'#a6adad',.8,.17);
+  }
+  // Deep side-lit vanishing rectangle and end identification.
+  arch(END-2,true);
+  line([-5,1.2,END-1.8],[5,1.2,END-1.8],orange,2,.85);
+  for(let i=0;i<stars.length;i++){const s=stars[i];let z=s[2],visible=z>state.z+1;if(visible)dot3([s[0],s[1],z],s[3],'#f2d9b9',clamp(.3-z/300,.02,.3));}
+  // Signs are rendered last as illuminated museum labels.
+  hits.length=0;for(let i=works.length-1;i>=0;i--){if(works[i].z>=state.z+1)billboard(works[i],i);}
+  // Distance lines emphasize pace rather than inventing UI content.
+  for(let z=12;z<END;z+=12){let p=proj(cameraPoint([0,LOW+.025,z]));if(p&&p[1]<vh&&p[1]>0&&p[0]>0&&p[0]<vw){cx.fillStyle='rgba(243,241,232,.31)';cx.font=`${clamp(scale*.11/p[2],8,13)}px 'DM Mono',monospace`;cx.textAlign='center';cx.fillText(`${z.toString().padStart(2,'0')} FT`,p[0],p[1]-8);}}
+}
+function setBranch(i){state.branch=i;const w=works[i];state.targetZ=clamp(w.z-6,1,MAX_TRAVEL);state.targetYaw=w.side*.31;state.tx=w.side*1.25;els.details.inert=false;els.details.classList.add('open');els.details.setAttribute('aria-hidden','false');els.detailtag.textContent=`${w.id} / ${w.type}`;els.detailname.textContent=w.name;els.detaildesc.textContent=w.desc;els.detaillink.href=w.url;els.detaillink.firstChild.textContent=w.cta+' ';document.querySelectorAll('.rail-item').forEach((el,j)=>el.classList.toggle('active',j===i));state.auto=false;els.auto.classList.remove('on');els.auto.setAttribute('aria-pressed','false');els.auto.textContent='AUTO ◌';}
+function clearBranch(){const previous=state.branch;const restoreFocus=els.details.contains(document.activeElement);state.branch=-1;state.targetYaw=0;state.tx=0;els.details.classList.remove('open');if(restoreFocus&&previous>=0)document.querySelector('[data-stop="'+previous+'"]').focus({preventScroll:true});els.details.inert=true;els.details.setAttribute('aria-hidden','true');document.querySelectorAll('.rail-item').forEach(el=>el.classList.remove('active'));}
+let last=performance.now();function render(now){let dt=Math.min(.05,(now-last)/1000||.016);last=now;
+  if(state.auto&&!reduced)state.targetZ=clamp(state.targetZ+dt*2.7,1,MAX_TRAVEL);
+  if(state.keyboard){state.targetZ=clamp(state.targetZ+state.keyboard*dt*13,1,MAX_TRAVEL);}
+  const ease=reduced?1:clamp(dt*4.2,0,.20);
+  state.z=lerp(state.z,state.targetZ,ease);state.px=lerp(state.px,state.tx,ease*.75);
+  state.yaw=lerp(state.yaw,state.targetYaw+state.py*.095,ease);state.pitch=lerp(state.pitch,state.ty*.043,ease*.7);
+  scene();els.feet.textContent=`${state.z.toFixed(1).padStart(5,'0')} FT`;els.bar.style.width=`${clamp(state.z/MAX_TRAVEL*100,0,100)}%`;
+  requestAnimationFrame(render);
+}
+requestAnimationFrame(render);
+function pointer(x,y){const r=C.getBoundingClientRect();const nx=(x-r.left)/r.width,ny=(y-r.top)/r.height;state.py=lerp(-1,1,nx);state.ty=lerp(-1,1,ny);let found=-1;for(const h of hits){if(x-r.left>=h.minx&&x-r.left<=h.maxx&&y-r.top>=h.miny&&y-r.top<=h.maxy){found=h.i;break;}}state.hover=found;C.style.cursor=found!==-1?'pointer':state.down?'grabbing':'grab';}
+C.addEventListener('pointermove',e=>{pointer(e.clientX,e.clientY);if(state.down&&e.pointerType==='touch'){const dy=e.clientY-state.startY;state.targetZ=clamp(state.startZ+dy*.11,1,MAX_TRAVEL);}});
+C.addEventListener('pointerdown',e=>{state.down=true;state.startY=e.clientY;state.startZ=state.targetZ;state.lastX=e.clientX;state.lastY=e.clientY;try{C.setPointerCapture(e.pointerId);}catch{}});
+C.addEventListener('pointerup',e=>{const moved=Math.hypot(e.clientX-state.lastX,e.clientY-state.lastY);state.down=false;if(moved<12&&state.hover>=0){setBranch(state.hover);}C.style.cursor=state.hover<0?'grab':'pointer';});
+C.addEventListener('pointerleave',()=>{state.down=false;state.hover=-1;state.py=0;state.ty=0;C.style.cursor='grab';});
+window.addEventListener('wheel',e=>{if(e.target.closest('.sideIndex, .details'))return;e.preventDefault();state.targetZ=clamp(state.targetZ+e.deltaY*.025,1,MAX_TRAVEL);if(state.branch!==-1&&Math.abs(state.z-state.targetZ)>9)clearBranch();},{passive:false});
+document.querySelectorAll('[data-stop]').forEach(el=>el.addEventListener('click',()=>setBranch(Number(el.dataset.stop))));
+document.getElementById('next').addEventListener('click',()=>{clearBranch();state.targetZ=clamp(state.targetZ+8,1,MAX_TRAVEL);});
+document.getElementById('back').addEventListener('click',()=>{clearBranch();state.targetZ=clamp(state.targetZ-8,1,MAX_TRAVEL);});
+document.getElementById('center').addEventListener('click',()=>{clearBranch();state.auto=false;state.targetZ=4;state.py=0;state.ty=0;state.tx=0;els.auto.classList.remove('on');els.auto.textContent='AUTO ◌';els.auto.setAttribute('aria-pressed','false');});
+document.getElementById('auto').addEventListener('click',()=>{clearBranch();state.auto=!state.auto;els.auto.classList.toggle('on',state.auto);els.auto.setAttribute('aria-pressed',String(state.auto));els.auto.textContent=state.auto?'PAUSE ▣':'AUTO ◌';});
+document.getElementById('close').addEventListener('click',clearBranch);
+window.addEventListener('keydown',e=>{if(e.target instanceof HTMLInputElement)return;if(e.key==='Escape'){clearBranch();return;}if(e.key==='ArrowDown'||e.key==='ArrowRight'||e.key.toLowerCase()==='w'){state.keyboard=1;e.preventDefault();}else if(e.key==='ArrowUp'||e.key==='ArrowLeft'||e.key.toLowerCase()==='s'){state.keyboard=-1;e.preventDefault();}else if(e.key>='1'&&e.key<='6'){setBranch(Number(e.key)-1);} });
+window.addEventListener('keyup',e=>{if(['ArrowDown','ArrowRight','ArrowUp','ArrowLeft','w','W','s','S'].includes(e.key))state.keyboard=0;});
+window.addEventListener('blur',()=>state.keyboard=0);
+})();
+</script>
+</body>
+</html>
