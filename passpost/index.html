@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,10 +9,12 @@
 <title>Pass &amp; Post · Social Studio by Dale Pittman</title>
 <link rel="canonical" href="https://dalepittman.com/passpost/"><link rel="icon" href="/portfolio/assets/favicon.svg">
 <meta property="og:title" content="Pass &amp; Post · Social Studio"><meta property="og:description" content="One campaign, four compositions. Try the live OFFSCRIPT workbench."><meta property="og:image" content="https://dalepittman.com/services/assets/hospitality/monthly-partner-offscript-hd-wide.webp">
-<link rel="stylesheet" href="/portfolio/brand-serif.css?v=20261121"><link rel="stylesheet" href="/services/landing.css?v=20261121"><link rel="stylesheet" href="/passpost/passpost.css?v=20261202-services">
+<link rel="stylesheet" href="/services/landing.css?v=20261202-master"><link rel="stylesheet" href="/passpost/passpost.css?v=20261202-services">
+
+{% include dpd-head.html %}
 </head>
 <body class="passpost"><a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><a class="wordmark" href="/" aria-label="Dale Pittman home">dale pittman<span>.</span></a><nav aria-label="Main navigation"><a class="nav-link portfolio-nav" href="/portfolio/">Portfolio</a><a class="nav-link" href="/passpost/" aria-current="page">Social Studio</a><a class="nav-link desktop-link" href="https://dalepittman.com/portfolio/about.html">About</a><a class="button button-outline" href="mailto:daleapittman@gmail.com?subject=Let%E2%80%99s%20talk%20hospitality%20design">Let’s talk</a></nav></header>
+{% include dpd-header.html overlay=true active="studio" %}
 <main id="main" class="sales-main">
 <section class="sales-hero pass-hero" aria-labelledby="title">
 <div class="sales-hero-copy pass-copy">
@@ -31,5 +36,5 @@
 </section>
 <section class="closing pass-closing" aria-labelledby="start-title"><div><h2 id="start-title">Try it with <em>your work.</em></h2><p>Use the studio as-is, or ask about a branded setup.</p></div><div class="pass-actions"><a class="button button-ink" href="/passpost/studio/">Open the workbench</a><a class="pass-text-link" href="mailto:daleapittman@gmail.com?subject=Pass%20%26%20Post%20%E2%80%94%20Branded%20setup">Ask about a branded setup</a><a class="pass-text-link" href="/portfolio/projects/social-studio.html">Studio case study</a></div></section>
 </main>
-<footer class="site-footer"><a class="wordmark" href="/">dale pittman<span>.</span></a><p>Denver / Boulder <span class="footer-dot">·</span> Creative, wherever you are.</p><a href="mailto:daleapittman@gmail.com">Say hello</a></footer>
+{% include dpd-footer.html %}
 </body></html>

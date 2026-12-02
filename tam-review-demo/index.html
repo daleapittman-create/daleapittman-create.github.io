@@ -1,8 +1,11 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0c131b">
+<meta name="theme-color" content="#122b32">
 <meta name="description" content="ZORA TAM Review — see an invented Salesforce-style case export become a traceable support dashboard and executive meeting narrative. Independent pilot by Dale Pittman.">
 <title>ZORA / TAM Review Studio · A synthetic interactive demonstration</title>
 <style>
@@ -21,11 +24,14 @@ a{color:inherit}button,input{font:inherit}button{cursor:pointer}a:focus-visible,
 @media(max-width:840px){.hero,.columns,.story,.offer{grid-template-columns:1fr}.hero{padding:55px 0}.hero-right{border-left:0;padding-left:0}.metrics{grid-template-columns:repeat(2,1fr)}.offer{padding:29px}.story{gap:30px;padding:58px 0}}
 @media(max-width:520px){.wrap{padding:0 18px}.hero h1{font-size:51px}.nav-links a:nth-child(2){display:none}.metrics{grid-template-columns:1fr 1fr}.metric{padding:17px 14px;min-height:135px}.metric b{font-size:39px}.panel,.table-panel{padding:19px}.barrow{grid-template-columns:105px 1fr 20px;gap:8px;font-size:11px}.stage{padding-top:30px}.offer h2{font-size:38px}.footer{flex-direction:column;align-items:flex-start}.hint{margin-left:0}}
 </style>
+
+{% include dpd-head.html %}
 </head>
-<body>
+<body class="dpd-tam">
+{% include dpd-header.html %}
 <div class="wrap">
-<header class="nav"><a href="/" class="logo" style="text-decoration:none">DALE<span style="color:#78909b"> / </span><em>ZORA</em></a><nav class="nav-links"><a href="#demo">Try the demo</a><a href="#scope">Pilot scope</a><a href="mailto:daleapittman@gmail.com?subject=ZORA%20TAM%20Review%20Pilot">Contact Dale ↗</a></nav></header>
-<main>
+
+<main id="main">
 <section class="hero">
 <div><div class="eyebrow">Creative automation / executive storytelling / 01</div><h1>Data becomes<br><span>the decision.</span></h1><p>Support cases arrive in Salesforce. The customer meeting needs a story. ZORA makes the handoff more useful: a case-driven account dashboard, traceable risk narrative, and a repeatable presentation workflow.</p><div class="btns"><a class="btn" href="#demo">Explore the synthetic demo ↓</a><a class="btn secondary" href="sample-cases.csv" download>Download sample CSV ↗</a></div></div>
 <aside class="hero-right" aria-label="Workflow steps"><div class="step"><span class="num">01</span><span class="slabel">EXPORT / CRM OR CSV</span></div><div class="step"><span class="num">02</span><span class="slabel">REVIEW / SUPPORT SIGNALS</span></div><div class="step"><span class="num">03</span><span class="slabel">FRAME / BUSINESS IMPACT</span></div><div class="step"><span class="num">04</span><span class="slabel">PRESENT / ACCOUNT REVIEW</span></div><p class="overline" style="padding-top:14px">No live CRM connection is implied. This page uses entirely invented records.</p></aside>
@@ -48,8 +54,9 @@ a{color:inherit}button,input{font:inherit}button{cursor:pointer}a:focus-visible,
 <section class="story"><div><div class="eyebrow">03 / Why this is useful</div><h2>Less slide hunting.<br>More accountable<br>conversation.</h2><p>The source records stay identifiable. A customer-facing status remains a proposed narrative until the account owner approves it. Case closure is not automatically a verified business outcome.</p><p>This example demonstrates the reporting concept. A commercial engagement adds your approved fields, account taxonomy, editable slide template, review cadence, and QA—not an unverified Salesforce API connection.</p></div><aside><blockquote>“What changed, which customer outcome does it affect, and what will we do next?”<small>EXAMPLE ACCOUNT-REVIEW QUESTION · NOT A CUSTOMER QUOTE</small></blockquote></aside></section>
 <section id="scope" class="offer"><div><div class="eyebrow">04 / Private guided pilot</div><h2>One workflow.<br>One clear decision.</h2><p>Start with a controlled manual export, validate the evidence-to-story path, and deliver the next customer-ready review template. No unsupported enterprise integration claims.</p><div class="price">$1,500 <span style="font-size:17px;font-weight:650">pilot</span></div><p class="fineprint">Indicative fixed service fee; exact scope, data permissions, kickoff and payment terms agreed in writing first.</p><a class="btn" href="mailto:daleapittman@gmail.com?subject=ZORA%20TAM%20Review%20Pilot&body=Hi%20Dale%2C%20we%27d%20like%20to%20discuss%20a%20TAM%20review%20pilot.%0AOur%20current%20data%20source%3A%20%0AReview%20frequency%3A%20%0ADesired%20output%3A%20">Ask about a pilot ↗</a></div><div><div class="eyebrow">Bounded delivery / up to four weeks</div><ul><li>One account-review workflow and one agreed CSV source schema</li><li>Field mapping plus evidence-linked KPI and risk summary</li><li>One editable presentation template with notes and questions</li><li>Two scheduled review cycles and one consolidated revision round</li><li>Handoff for up to three TAM users</li></ul><p class="fineprint">Excluded unless separately quoted: Salesforce authentication/API access, production hosting, enterprise security attestations, sensitive-data processing, and ongoing managed reporting.</p></div></section>
 </main>
-<footer class="footer"><span>© 2026 Dale Pittman · Denver · Independent creative technology</span><span>FICTIONAL DEMONSTRATION · NO THIRD-PARTY ENDORSEMENT · <a href="/">Portfolio</a></span></footer>
+<p class="dpd-app-note">Fictional demonstration · No third-party endorsement.</p>
 </div>
+{% include dpd-footer.html %}
 <script type="text/plain" id="sourceCSV">Case Number,Account Name,Created Date,Closed Date,Status,Priority,Category,Subject,Assigned Team,SLA Due,Customer Impact,Next Action,Last Updated
 SYN-41007,Asterline Systems (fictional),2026-10-13,2026-10-16,Closed,High,Service Accounts,Map unmanaged service identity,Technical Account,2026-10-17,No material impact confirmed,Closed — validate outcome if discussed,2026-10-16
 SYN-41043,Asterline Systems (fictional),2026-10-13,,In Progress,High,Service Accounts,Map unmanaged service identity,Technical Account,2026-10-17,No material impact confirmed,Schedule customer-side verification,2026-11-21
