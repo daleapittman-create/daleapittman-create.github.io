@@ -38,3 +38,7 @@
 @media(max-width:330px){.dpd-header .dpd-wordmark{font-size:19px}.dpd-nav a{font-size:11px}}
 @media(prefers-reduced-motion:reduce){html:has([data-dpd-master]){scroll-behavior:auto}}
 @media(forced-colors:active){.dpd-header,.dpd-footer,.dpd-contact{border-color:CanvasText}}
+
+/* A compact rail keeps the three main journeys available at phone widths. */
+@media(max-width:430px){.dpd-header{padding-inline:4%}.dpd-nav{gap:8px}.dpd-header .dpd-wordmark{font-size:21px}.dpd-nav a{font-size:12px}}
+@media(max-width:365px){.dpd-header{align-items:start;flex-direction:column;gap:0;padding-block:9px;min-height:76px}.dpd-nav a{min-height:40px}.dpd-nav{gap:14px}.dpd-nav .dpd-contact{padding-block:5px}}
