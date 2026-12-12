@@ -2,11 +2,90 @@
 layout: null
 ---
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#122b32"><title>Creative Tech · Dale Pittman Designs</title><meta name="description" content="Creative tools and working examples by Dale Pittman Designs: Fieldguide, Pass &amp; Post, and ZORA TAM Review."><link rel="canonical" href="https://dalepittman.com/creativetech/"><link rel="icon" href="/portfolio/assets/favicon.svg">{% include dpd-head.html %}<link rel="stylesheet" href="/assets/dpd-feature.css?v=20261202">
-<style>.skip-link{position:absolute;left:12px;top:-5rem;z-index:20;background:#fff9ed;color:#122b32;padding:12px}.skip-link:focus{top:12px}</style></head>
-<body class="dpd-feature"><a class="skip-link" href="#main">Skip to content</a>{% include dpd-header.html %}<main id="main">
-<section class="feature-hero single"><p class="feature-tag">Dale Pittman Designs / studio tools</p><h1>Creative <em>tech.</em></h1><p class="summary">Design tools you can try. Each one turns a familiar job into a repeatable workflow.</p></section><section class="feature-body" aria-labelledby="tools"><h2 id="tools">Open a <em>working example.</em></h2><div class="feature-grid">
-<article><p class="feature-tag">01 / Social production</p><h3>Pass &amp; Post</h3><p>Build a campaign once, review four formats, then export. The original OFFSCRIPT workbench is ready to edit.</p><a class="feature-link" href="/passpost/">Open Social Studio ↗</a></article>
-<article><p class="feature-tag">02 / Hospitality</p><h3>Fieldguide</h3><p>Explore an invented marketplace, put together an itinerary, and see how an operator updates the guide.</p><a class="feature-link" href="/services/fieldguide/">Try Fieldguide ↗</a></article>
-<article><p class="feature-tag">03 / Customer operations</p><h3>ZORA TAM Review</h3><p>Turn a synthetic support-case CSV into a traceable account review. This demo does not connect to a live CRM.</p><a class="feature-link" href="/tam-review-demo/">Try the TAM Review ↗</a></article>
-<article><p class="feature-tag">04 / Studio archive</p><h3>More builds and studies</h3><p>Explore the longer collection of design tools, workflow examples, and original experiments.</p><a class="feature-link" href="/portfolio/creative-tech.html">Browse the studio archive ↗</a></article></div></section></main>{% include dpd-footer.html %}</body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#122b32">
+<title>Bespoke AI Studio · Dale Pittman Designs</title>
+<meta name="description" content="An independent creative technology studio designing bespoke AI tools, workflow automation and digital experiences around the way your business works.">
+<link rel="canonical" href="https://dalepittman.com/creativetech/"><link rel="icon" href="/portfolio/assets/favicon.svg">
+{% include dpd-head.html %}
+<link rel="stylesheet" href="/assets/dpd-feature.css?v=20261202">
+<style>
+.skip-link{position:absolute;left:12px;top:-5rem;z-index:20;background:#fff9ed;color:#122b32;padding:12px}.skip-link:focus{top:12px}
+.studio-hero{position:relative;overflow:hidden;min-height:clamp(440px,44vw,650px)}
+.studio-hero .summary{max-width:47ch}.studio-hero h1{max-width:12ch}
+.studio-hero .studio-art{position:relative;max-width:640px;justify-self:center;width:100%;aspect-ratio:4/3;display:grid;place-items:center}
+.studio-art svg{width:100%;height:100%;max-height:480px}
+.studio-art .studio-caption{position:absolute;bottom:0;right:0;color:#fff9edc0;font:500 11px/1.5 var(--dpd-sans);letter-spacing:.09em;text-transform:uppercase;text-align:right}
+.studio-cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:13px 19px;background:var(--dpd-peach);color:#122b32!important;font-weight:650;text-decoration:none;border-radius:3px;margin-top:24px;gap:10px}
+.studio-cta:hover{background:#fff9ed}.studio-cta:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+.studio-intro{max-width:59ch;line-height:1.6;color:#455a60;margin-bottom:32px!important;font-size:clamp(16px,1.5vw,20px)}
+.studio-proof{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,72px);align-items:center;padding:0 0 36px;border-bottom:1px solid #122b323d;margin-bottom:40px}
+.studio-proof img{display:block;width:100%;height:auto;border:1px solid #122b3230;border-radius:4px;box-shadow:0 6px 18px #122b3220}
+.studio-proof figcaption{margin-top:10px;color:#455a60;font-size:12px;line-height:1.5}
+.studio-proof h3{font:500 clamp(28px,4vw,54px)/1.02 var(--dpd-sans);letter-spacing:-.05em;margin:10px 0}
+.studio-proof p:not(.feature-tag){line-height:1.6;color:#455a60;margin-bottom:12px;max-width:48ch}
+.studio-proof .feature-tag,.studio-grid .feature-tag{color:#455a60}
+.studio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.studio-grid .feature-tag{font-size:11px}
+.studio-services{background:#e8e4d9;border-block:1px solid #122b3220}
+.studio-services .feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.studio-services .feature-grid h3{font-size:clamp(24px,2.7vw,36px)}
+.studio-end{background:var(--dpd-ink);color:var(--dpd-cream);padding:clamp(45px,7vw,100px) var(--dpd-gutter)}
+.studio-end h2{font:500 clamp(38px,5.6vw,76px)/1.02 var(--dpd-sans);letter-spacing:-.055em;margin:12px 0 18px;max-width:15ch}
+.studio-end p:not(.feature-tag){max-width:55ch;color:#fff9ede0;line-height:1.6}.studio-end .feature-tag{color:var(--dpd-peach)}
+@media(max-width:760px){.studio-hero{min-height:0}.studio-hero h1{max-width:none}.studio-hero .studio-art{max-width:420px;aspect-ratio:5/3;margin-top:5px}.studio-proof,.studio-grid,.studio-services .feature-grid{grid-template-columns:1fr}.studio-art .studio-caption{font-size:10px}.studio-proof{margin-bottom:24px;padding-bottom:24px}}
+</style>
+</head>
+<body class="dpd-feature">
+<a class="skip-link" href="#main">Skip to content</a>
+{% include dpd-header.html %}
+<main id="main">
+<section class="feature-hero studio-hero" aria-labelledby="studio-title">
+<div><p class="feature-tag">Dale Pittman Designs / Creative Technology</p>
+<h1 id="studio-title">Bespoke AI. <em>Built around you.</em></h1>
+<p class="summary">An independent creative technology studio designing intelligent tools, custom agents and digital experiences around the way your business actually works.</p>
+<a class="studio-cta" href="mailto:daleapittman@gmail.com?subject=Bespoke%20AI%20studio%20inquiry">Discuss a project <span aria-hidden="true">↗</span></a></div>
+<div class="studio-art">
+<svg viewBox="0 0 600 470" role="img" aria-labelledby="studio-diagram-title" xmlns="http://www.w3.org/2000/svg">
+<title id="studio-diagram-title">An abstract system diagram connecting design, intelligence and workflow</title>
+<defs><pattern id="studio-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#fff9ed" stroke-opacity=".09"/></pattern></defs>
+<rect x="25" y="25" width="550" height="410" rx="4" fill="url(#studio-grid)" stroke="#fff9ed" stroke-opacity=".25"/>
+<g fill="none" stroke="#fff9ed" stroke-opacity=".3"><circle cx="300" cy="230" r="153"/><circle cx="300" cy="230" r="115"/><path d="M45 230H555M300 45V415M95 95L505 365M505 95L95 365" stroke-dasharray="3 7"/></g>
+<g fill="none" stroke="#f4b493" stroke-width="1.5"><path d="M300 104L429 304H171Z"/><path d="M300 230V104M300 230L429 304M300 230L171 304"/></g>
+<g fill="#122b32" stroke="#f4b493" stroke-width="2"><circle cx="300" cy="104" r="30"/><circle cx="429" cy="304" r="30"/><circle cx="171" cy="304" r="30"/></g>
+<circle cx="300" cy="230" r="55" fill="#f4b493"/><circle cx="300" cy="230" r="45" fill="none" stroke="#122b32" stroke-opacity=".5"/>
+<g fill="none" stroke="#122b32" stroke-width="1.8"><path d="M285 230H315M300 215V245"/><circle cx="300" cy="230" r="16"/></g>
+<g fill="#fff9ed" font-size="10" font-family="monospace" letter-spacing="1"><text x="300" y="61" text-anchor="middle">DESIGN</text><text x="171" y="350" text-anchor="middle">WORKFLOW</text><text x="429" y="350" text-anchor="middle">INTELLIGENCE</text><text x="43" y="48">01 / SYSTEM STUDY</text></g>
+</svg><p class="studio-caption">Human direction / Intelligent systems</p>
+</div>
+</section>
+<section class="feature-body" aria-labelledby="work-title">
+<p class="feature-tag">01 / Selected work</p><h2 id="work-title">Useful by <em>design.</em></h2>
+<p class="studio-intro">From a repeatable creative task to a bespoke operating system: explore working examples, prototypes and the problems they are designed to solve.</p>
+<article class="studio-proof">
+<figure><img src="/services/assets/hospitality/monthly-partner-offscript-hd-wide.webp" alt="Four OFFSCRIPT campaign compositions adapted to vertical, square, widescreen and portrait formats." width="2160" height="720" loading="lazy"><figcaption>Original OFFSCRIPT campaign output · four compositions from one creative direction.</figcaption></figure>
+<div><p class="feature-tag">Featured / Working browser tool</p><h3>Social Studio.</h3><p>Build a campaign once, review four formats and export the creative. A design-led workbench for teams that need a consistent production workflow.</p><a class="feature-link" href="/passpost/">Explore Social Studio ↗</a></div>
+</article>
+<div class="feature-grid studio-grid">
+<article><p class="feature-tag">02 / Hospitality · Pilot prototype</p><h3>BarBack.</h3><p>A beverage inventory workflow for reviewing counts, par levels, reorder suggestions and CSV exports. Not connected to live supplier systems.</p></article>
+<article><p class="feature-tag">03 / Digital experience · Prototype</p><h3>Corridor.</h3><p>A spatial approach to a portfolio: turn selected projects into a walkable digital experience. Demonstration available on request.</p></article>
+<article><p class="feature-tag">04 / Customer operations · Demo</p><h3>ZORA TAM Review.</h3><p>Turn a synthetic support-case CSV into a traceable account review. This example does not connect to a live CRM.</p><a class="feature-link" href="/tam-review-demo/">Try the TAM Review ↗</a></article>
+<article><p class="feature-tag">05 / Hospitality · Interactive demo</p><h3>Fieldguide.</h3><p>Explore an invented marketplace, build an itinerary and see how an operator updates the guide.</p><a class="feature-link" href="/services/fieldguide/">Try Fieldguide ↗</a></article>
+</div>
+<div class="feature-bottom"><a class="feature-link" href="/portfolio/creative-tech.html">Browse the studio archive ↗</a></div>
+</section>
+<section class="feature-body studio-services" aria-labelledby="services-title">
+<p class="feature-tag">02 / Work with the studio</p><h2 id="services-title">Start with the <em>problem.</em></h2>
+<div class="feature-grid">
+<article><p class="feature-tag">Discover</p><h3>Workflow design.</h3><p>Map the repetitive work, find the bottleneck and define what a useful result would look like.</p></article>
+<article><p class="feature-tag">Build</p><h3>Custom tools &amp; agents.</h3><p>Prototype a focused assistant, production tool or interactive system using the right technology for the task.</p></article>
+<article><p class="feature-tag">Refine</p><h3>Design &amp; delivery.</h3><p>Test the workflow, improve the interface, document how it works and agree on the next iteration.</p></article>
+</div>
+</section>
+<section class="studio-end" aria-labelledby="contact-title"><p class="feature-tag">03 / Start a conversation</p><h2 id="contact-title">What could work <em>better?</em></h2><p>Tell me what your team repeats, where work gets stuck, or what you wish your tools could do. We can scope a small, focused pilot before committing to a larger build.</p><a class="studio-cta" href="mailto:daleapittman@gmail.com?subject=Bespoke%20AI%20studio%20inquiry">Discuss a project <span aria-hidden="true">↗</span></a></section>
+</main>
+{% include dpd-footer.html %}
+</body>
+</html>
